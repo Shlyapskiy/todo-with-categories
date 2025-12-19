@@ -1,0 +1,702 @@
+/* Theme variables */
+:root{
+  --bg-1: #071024;
+  --bg-2: #071a2a;
+  --card: rgba(255,255,255,0.02);
+  --muted: #9aa6b8;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+/* Світла тема */
+html[data-theme="light"] {
+  --bg-1: #f5f5f7;
+  --bg-2: #ffffff;
+  --card: rgba(0,0,0,0.02);
+  --muted: #6b7280;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+/* Анімація дихання */
+@keyframes breathing{
+  0%, 100% { 
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% { 
+    opacity: 0.95;
+    filter: brightness(1.05);
+  }
+}
+
+html,body{height:100%;}
+body{
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding: 32px 18px;
+  transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s ease;
+  animation: breathing 6s ease-in-out infinite;
+}
+
+/* Темна тема - основна */
+body, html[data-theme="dark"] {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(99,102,241,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(6,182,212,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, rgba(168,85,247,0.08) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0e27 0%, #071024 25%, #071a2a 50%, #031028 75%, #0a0f2a 100%);
+  background-attachment: fixed;
+  color: #e6eef8;
+}
+
+/* Світла тема */
+html[data-theme="light"] {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(124,58,237,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(6,182,212,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, rgba(168,85,247,0.04) 0%, transparent 50%),
+    linear-gradient(135deg, #fafafa 0%, #f5f5f7 25%, #ffffff 50%, #f8f8fa 75%, #fafafa 100%);
+  background-attachment: fixed;
+  color: #1f2937;
+}
+
+html[data-theme="light"] body {
+  color: #1f2937;
+}
+
+.todo-container {
+  max-width: 920px;
+  margin: 18px auto;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  backdrop-filter: blur(6px);
+}
+
+/* Світла тема контейнер */
+html[data-theme="light"] .todo-container {
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(0,0,0,0.02);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.todo-title{
+  font-size: 28px;
+  margin: 0 0 18px 0;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.todo-form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom: 18px;
+  align-items:center;
+}
+
+.todo-input,
+.todo-select,
+.todo-date,
+.todo-search{
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #e6eef8;
+  border-radius: 10px;
+  min-height: 44px;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  outline: none;
+}
+
+.todo-date::-webkit-calendar-picker-indicator{
+  filter: invert(1) opacity(0.8);
+  cursor: pointer;
+}
+
+input[type="datetime-local"]::-moz-calendar-button,
+input[type="date"]::-moz-calendar-button{
+  filter: invert(1) opacity(0.8);
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit{
+  background: rgba(255,255,255,0.03);
+  color: #e6eef8;
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper{
+  background: rgba(255,255,255,0.03);
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-text{
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.react-datepicker__wrapper{
+  position: relative;
+}
+
+.react-datepicker-popper{
+  z-index: 1000 !important;
+}
+
+.react-datepicker{
+  background: #071a2a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.react-datepicker__header{
+  background: #0a0e27;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: #e6eef8;
+}
+
+.react-datepicker__month{
+  color: #e6eef8;
+}
+
+.react-datepicker__current-month{
+  color: #e6eef8;
+  font-weight: 600;
+}
+
+.react-datepicker__day-name,
+.react-datepicker__day{
+  color: #e6eef8;
+  width: 2.2rem;
+  height: 2rem;
+}
+
+.react-datepicker__day-names{
+  background: #0a0e27;
+}
+
+.react-datepicker__day-name{
+  color: #e6eef8;
+  font-weight: 600;
+}
+
+.react-datepicker__day:hover,
+.react-datepicker__month-option:hover,
+.react-datepicker__quarter-option:hover,
+.react-datepicker__year-option:hover{
+  background: rgba(124,58,237,0.2);
+  color: #e6eef8;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range,
+.react-datepicker__month-option--selected,
+.react-datepicker__quarter-option--selected,
+.react-datepicker__year-option--selected{
+  background: linear-gradient(90deg,var(--accent), #5eead4);
+  color: #061826;
+  font-weight: 600;
+}
+
+.react-datepicker__day--keyboard-selected{
+  background: rgba(124,58,237,0.3);
+}
+
+.react-datepicker__day--today{
+  font-weight: 600;
+  color: #5eead4;
+}
+
+.react-datepicker__day--outside-month{
+  color: var(--muted);
+}
+
+.react-datepicker__time-container{
+  border-left: 1px solid rgba(255,255,255,0.05);
+  background: #071a2a;
+}
+
+.react-datepicker__time-list{
+  background: #071a2a;
+  border-radius: 0 10px 10px 0;
+}
+
+.react-datepicker__time-list-item{
+  color: #e6eef8 !important;
+  background: #071a2a !important;
+  padding: 8px 12px;
+}
+
+.react-datepicker__time-list-item:hover{
+  background: rgba(124,58,237,0.2) !important;
+  color: #e6eef8 !important;
+}
+
+.react-datepicker__time-list-item--selected{
+  background: linear-gradient(90deg,var(--accent), #5eead4) !important;
+  color: #061826 !important;
+  font-weight: 600;
+}
+
+.react-datepicker__current-month-label,
+.react-datepicker__navigation-button{
+  color: #e6eef8;
+}
+
+.react-datepicker__navigation-button:hover{
+  background: rgba(124,58,237,0.1);
+}
+
+.react-datepicker__time-list-header{
+  color: #e6eef8 !important;
+  font-weight: 600 !important;
+  background: #0a0e27 !important;
+}
+
+.react-datepicker__time-caption{
+  color: #e6eef8 !important;
+  font-weight: 600 !important;
+  background: #0a0e27 !important;
+  padding: 8px !important;
+}
+
+.react-datepicker,
+.react-datepicker * {
+  color: inherit !important;
+}
+
+.react-datepicker div,
+.react-datepicker span,
+.react-datepicker button:not(.react-datepicker__navigation-button):not(.react-datepicker__day) {
+  color: #e6eef8 !important;
+}
+
+.react-datepicker__time-list-item,
+.react-datepicker__day,
+.react-datepicker__day-name,
+.react-datepicker__month-option,
+.react-datepicker__quarter-option,
+.react-datepicker__year-option {
+  color: #e6eef8 !important;
+}
+
+.react-datepicker__time-list-item{
+  color: #e6eef8 !important;
+  background: #071a2a !important;
+  padding: 8px 12px;
+}
+
+.react-datepicker__time-list-item:hover{
+  background: rgba(124,58,237,0.2) !important;
+  color: #e6eef8 !important;
+}
+
+.react-datepicker__time-list-item--selected{
+  background: linear-gradient(90deg,var(--accent), #5eead4) !important;
+  color: #061826 !important;
+  font-weight: 600;
+}
+
+.todo-input::placeholder,
+.todo-search::placeholder{ color: var(--muted); }
+
+.todo-input:focus, .todo-select:focus, .todo-date:focus, .todo-search:focus{
+  box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+  border-color: rgba(124,58,237,0.6);
+  transform: translateY(-1px);
+}
+
+.todo-select{ appearance:none; padding-right:36px; background-image: linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.06) 50%), linear-gradient(135deg, rgba(255,255,255,0.06) 50%, transparent 50%); background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px); background-size: 6px 6px, 6px 6px; background-repeat:no-repeat; }
+
+.todo-select option{
+  background: #06243a;
+  color: #cfe7ff;
+}
+.todo-select option:checked,
+.todo-select option[selected]{
+  background: linear-gradient(90deg,var(--accent), #5eead4);
+  color: #061826;
+}
+
+/* Vendor tweaks for better appearance on Chromium/Edge/Firefox */
+.todo-select::-ms-expand{ filter: invert(1) opacity(.85); }
+.todo-select:-webkit-autofill,
+.todo-select:-internal-autofill-selected { background-color: #06243a !important; color: #cfe7ff !important; }
+
+.todo-button{
+  background: linear-gradient(90deg,var(--accent), #5eead4);
+  color: #061826;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(92,61,163,0.18);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease, filter .12s ease;
+}
+
+.todo-button:hover{ transform: translateY(-2px); opacity: 0.98; filter: drop-shadow(0 0 12px rgba(124,58,237,0.4)); }
+
+.todo-button.secondary{ background: transparent; border:1px solid rgba(255,255,255,0.04); color:#cfe7ff; box-shadow:none; }
+
+.todo-button:active{ transform: translateY(0); box-shadow:none; }
+
+.todo-filters{ display:flex; gap:10px; align-items:center; margin-bottom:18px; }
+
+.todo-list{ display:flex; flex-direction:column; gap:12px; }
+
+.todo-list > div{ color: var(--muted); }
+
+.todo-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.4);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  gap:12px;
+  animation: fadeInSlide .3s ease-out;
+  user-select: none;
+}
+
+.todo-item[draggable="true"]:hover{
+  border-color: rgba(124,58,237,0.3);
+}
+
+.todo-item[draggable="true"].drag-over{
+  background: rgba(124,58,237,0.05);
+}
+
+.todo-item:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(2,6,23,0.5); }
+
+.todo-item.done{ opacity: 0.6; text-decoration: line-through; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02)); }
+
+.todo-meta{ font-size:13px; color: var(--muted); margin-top:8px; }
+
+.todo-category{ font-size:12px; padding: 4px 10px; border-radius:999px; background:#2b3440; color:#cfe7ff; margin-left:10px; display:inline-flex; align-items:center; gap:8px; }
+
+.todo-overdue{ background:#3b0b0b; color:#ffd7d7; border: 1px solid rgba(239,68,68,0.15); }
+
+.todo-actions button{ background:none; border:none; color:#e6eef8; cursor:pointer; margin-left:8px; font-size:16px; padding:6px; border-radius:8px; transition: background .12s ease; }
+
+.todo-actions button:hover{ background: rgba(255,255,255,0.03); }
+
+.todo-footer{ margin-top:20px; font-size:13px; color: var(--muted); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+/* Category-specific badges with emojis */
+.todo-category[data-category="Робота"]{ background: #1e40af; color:#e0e7ff; }
+.todo-category[data-category="Робота"]::before{ content: "💼"; margin-right:6px; }
+
+.todo-category[data-category="Навчання"]{ background: #065f46; color:#d1fae5; }
+.todo-category[data-category="Навчання"]::before{ content: "📚"; margin-right:6px; }
+
+.todo-category[data-category="Спорт"]{ background: #92400e; color:#ffedd5; }
+.todo-category[data-category="Спорт"]::before{ content: "🏃"; margin-right:6px; }
+
+/* Custom checkboxes */
+input[type="checkbox"]{
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(124,58,237,0.5);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition: all .18s ease;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+input[type="checkbox"]:hover{
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(124,58,237,0.25);
+}
+
+input[type="checkbox"]:checked{
+  background: linear-gradient(90deg, var(--accent), #5eead4);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(124,58,237,0.4);
+}
+
+input[type="checkbox"]:checked::before{
+  content: "✓";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #061826;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* Progress bar */
+.todo-progress-container{
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-progress-bar{
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.todo-progress-fill{
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #5eead4);
+  border-radius: 999px;
+  transition: width .4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 12px rgba(124,58,237,0.4);
+}
+
+.todo-progress-text{
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* Світла тема */
+html[data-theme="light"] {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(124,58,237,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(6,182,212,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, rgba(168,85,247,0.03) 0%, transparent 50%),
+    linear-gradient(135deg, #faf9f8 0%, #f8f7f6 25%, #fdfcfb 50%, #f9f8f7 75%, #faf9f8 100%);
+  background-attachment: fixed;
+  color: #1f2937;
+  height: 100%;
+}
+
+html[data-theme="light"] body {
+  background: inherit;
+  color: #1f2937;
+}
+
+html[data-theme="light"] .todo-container {
+  background: #fdfcfb;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(0,0,0,0.01);
+  border: 1px solid rgba(0,0,0,0.06);
+  backdrop-filter: blur(6px);
+}
+
+html[data-theme="light"] .todo-title {
+  color: #1f2937;
+}
+
+html[data-theme="light"] .todo-item {
+  background: #fafaf9;
+  border-color: rgba(0,0,0,0.06);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  color: #1f2937;
+}
+
+html[data-theme="light"] .todo-item:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+html[data-theme="light"] .todo-item.done {
+  background: #f5f4f3;
+  color: #6b7280;
+}
+
+html[data-theme="light"] .todo-input,
+html[data-theme="light"] .todo-select,
+html[data-theme="light"] .todo-date,
+html[data-theme="light"] .todo-search {
+  background: #fdfcfb;
+  border-color: rgba(0,0,0,0.08);
+  color: #1f2937;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+html[data-theme="light"] .todo-select {
+  background-image: linear-gradient(45deg, transparent 50%, rgba(31,41,55,0.3) 50%), linear-gradient(135deg, rgba(31,41,55,0.3) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+html[data-theme="light"] .todo-select option {
+  background: #fdfcfb;
+  color: #1f2937;
+}
+
+html[data-theme="light"] .todo-select option:checked,
+html[data-theme="light"] .todo-select option[selected] {
+  background: linear-gradient(90deg, var(--accent), #5eead4);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .todo-input::placeholder,
+html[data-theme="light"] .todo-search::placeholder {
+  color: #a1a1a1;
+}
+
+html[data-theme="light"] .todo-input:focus,
+html[data-theme="light"] .todo-select:focus,
+html[data-theme="light"] .todo-date:focus,
+html[data-theme="light"] .todo-search:focus {
+  box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+  border-color: rgba(124,58,237,0.6);
+}
+
+html[data-theme="light"] .todo-button {
+  box-shadow: 0 4px 12px rgba(124,58,237,0.15);
+}
+
+html[data-theme="light"] .todo-button.secondary {
+  border-color: rgba(0,0,0,0.12);
+  color: #1f2937;
+  background: #f3f2f1;
+}
+
+html[data-theme="light"] .todo-button.secondary:hover {
+  background: #ede9e6;
+}
+
+html[data-theme="light"] .todo-category {
+  background: #f0f9ff;
+  color: #1e40af;
+  border: 1px solid rgba(30, 64, 175, 0.2);
+}
+
+html[data-theme="light"] .todo-category[data-category="Робота"] {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+html[data-theme="light"] .todo-category[data-category="Навчання"] {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+html[data-theme="light"] .todo-category[data-category="Спорт"] {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+html[data-theme="light"] .todo-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: rgba(153, 27, 27, 0.2);
+}
+
+html[data-theme="light"] input[type="checkbox"] {
+  border-color: rgba(124,58,237,0.5);
+  background: #ffffff;
+}
+
+html[data-theme="light"] input[type="checkbox"]:hover {
+  box-shadow: 0 0 12px rgba(124,58,237,0.2);
+}
+
+html[data-theme="light"] .todo-progress-bar {
+  background: #e5e7eb;
+  border-color: rgba(0,0,0,0.1);
+}
+
+html[data-theme="light"] .todo-progress-text,
+html[data-theme="light"] .todo-meta {
+  color: #6b7280;
+}
+
+html[data-theme="light"] .todo-footer {
+  color: #6b7280;
+}
+
+html[data-theme="light"] .todo-filters {
+  gap: 10px;
+}
+
+/* React-datepicker light theme */
+html[data-theme="light"] .react-datepicker {
+  background: #fdfcfb !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.12) !important;
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] .react-datepicker * {
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] .react-datepicker__header {
+  background: #f5f4f3 !important;
+  border-bottom: 1px solid rgba(0,0,0,0.06) !important;
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] .react-datepicker__day-names {
+  background: #f5f4f3 !important;
+}
+
+html[data-theme="light"] .react-datepicker__day-name,
+html[data-theme="light"] .react-datepicker__day {
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] .react-datepicker__day:hover {
+  background: rgba(124,58,237,0.12) !important;
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] .react-datepicker__day--outside-month {
+  color: #d4d4d4 !important;
+}
+
+html[data-theme="light"] .react-datepicker__time-container {
+  background: #f5f4f3 !important;
+  border-left: 1px solid rgba(0,0,0,0.06) !important;
+}
+
+html[data-theme="light"] .react-datepicker__time-list {
+  background: #f5f4f3 !important;
+}
+
+html[data-theme="light"] .react-datepicker__time-list-item {
+  color: #1f2937 !important;
+  background: #f5f4f3 !important;
+}
+
+html[data-theme="light"] .react-datepicker__time-list-item:hover {
+  background: rgba(124,58,237,0.12) !important;
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] .react-datepicker__time-caption {
+  color: #1f2937 !important;
+  background: #ede9e6 !important;
+}
+
+@media (max-width:720px){
+  .todo-form{ flex-direction:column; align-items:stretch; }
+  .todo-input, .todo-select, .todo-date, .todo-search{ width:100%; }
+  .todo-button{ width:100%; }
+  .todo-item{ flex-direction:column; align-items:stretch; }
+  .todo-actions{ margin-top:8px; display:flex; justify-content:flex-end; }
+}
+
+
